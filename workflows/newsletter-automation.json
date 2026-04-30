@@ -1,0 +1,799 @@
+{
+  "name": "Newsletter Automation Pt 1",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "custom",
+              "cronExpression": "0 */4 * * *"
+            }
+          ]
+        },
+        "feedUrl": "https://tech.eu/feed"
+      },
+      "type": "n8n-nodes-base.rssFeedReadTrigger",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        0
+      ],
+      "id": "03675aee-1e7e-4806-a35b-92fb49fa5b21",
+      "name": "RSS Feed Trigger"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "8bd2d08a-1697-4df9-ab46-ff858dc5b44b",
+              "leftValue": "={{ $json.title + \" \" + $json.text }}",
+              "rightValue": "manufacturing",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "ce2b5244-6b50-4288-988d-3003fbeb6a72",
+              "leftValue": "={{ $json.title + \" \" + $json.text }}",
+              "rightValue": "industrial",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "6b8a99a1-8420-4583-b03b-66f8840cfc91",
+              "leftValue": "={{ $json.title + \" \" + $json.text }}",
+              "rightValue": "predictive maintenance",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "5026be82-80eb-44bc-ada3-a9e39eaaff5f",
+              "leftValue": "={{ $json.title + \" \" + $json.text }}",
+              "rightValue": "factory",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "6302ab56-9502-499a-b997-90828d319e44",
+              "leftValue": "={{ $json.title + \" \" + $json.text }}",
+              "rightValue": "robot",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "b9e85433-917f-4d87-9c5a-d5805f284eb3",
+              "leftValue": "={{ $json.title + \" \" + $json.text }}",
+              "rightValue": "MES",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "8af1d3ef-57cf-46f4-a233-131678a24d38",
+              "leftValue": "={{ $json.title + \" \" + $json.text }}",
+              "rightValue": "deep tech",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "83a9cf58-819f-421f-9dea-342e9a444de6",
+              "leftValue": "={{ $json.title + \" \" + $json.text }}",
+              "rightValue": "digital twin",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "0a3140f3-dce3-4d29-bb3a-8bf55e4438a7",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1OrtICrCyzAbkW5CETKDg2gxODZtUHEYU2TZd8jQkVEw",
+          "mode": "list",
+          "cachedResultName": "NewsLetter n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OrtICrCyzAbkW5CETKDg2gxODZtUHEYU2TZd8jQkVEw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Feuille 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OrtICrCyzAbkW5CETKDg2gxODZtUHEYU2TZd8jQkVEw/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "link",
+              "lookupValue": "={{ $json.link }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        0
+      ],
+      "id": "c87eff7a-682b-4cdd-b7c8-5e165ec54386",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "6xotwq2Fj7GQ7v61",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "4624d76a-222e-4411-8dca-3212e6068e64",
+              "leftValue": "={{ Object.keys($input.first().json).length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        624,
+        0
+      ],
+      "id": "993f2d4b-c71a-4f97-bc41-76527d45e9f4",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1OrtICrCyzAbkW5CETKDg2gxODZtUHEYU2TZd8jQkVEw",
+          "mode": "list",
+          "cachedResultName": "NewsLetter n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OrtICrCyzAbkW5CETKDg2gxODZtUHEYU2TZd8jQkVEw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Feuille 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OrtICrCyzAbkW5CETKDg2gxODZtUHEYU2TZd8jQkVEw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "startup_name": "={{ $('Merge').first().json.title }}",
+            "link": "={{ $('Merge').first().json.link }}\n",
+            "data_aggiunta": "={{ $now }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "startup_name",
+              "displayName": "startup_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "data_aggiunta",
+              "displayName": "data_aggiunta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1008,
+        -96
+      ],
+      "id": "d3fbf42f-db59-41ce-b659-7e7d5e322c69",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "6xotwq2Fj7GQ7v61",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "afavalessa2@gmail.com",
+        "subject": "=🚀 Nuova startup: {{ $('Merge').first().json.title }}",
+        "message": "=Nuova startup trovata nel tuo verticale!\n\nNome: {{ $('Merge').first().json.title }}\nLink articolo: {{ $('Merge').first().json.link }}\nData: {{ $('Merge').first().json.pubDate }}\n\n→ Vai su Notion e compila i dati per l'analisi\n→ Crunchbase: https://www.crunchbase.com/search/organizations\n→ LinkedIn: https://www.linkedin.com/search/results/companies/\n\n---\nNewsletter n8n Bot",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1168,
+        -96
+      ],
+      "id": "80c15a4d-914d-440b-9d32-a16fede8cf3b",
+      "name": "Send a message",
+      "webhookId": "492bd184-5ff0-4d75-9b7f-bfad06348bc1",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "B1XrsfzjXF4hRf2t",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        832,
+        96
+      ],
+      "id": "b8a2d3c5-e7d3-474d-b8f9-2d3156ff9cb5",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "value": "34d14bb9-a726-803c-90d5-c1d2d5ec9687",
+          "mode": "list",
+          "cachedResultName": "Newsletter start-up",
+          "cachedResultUrl": "https://www.notion.so/34d14bb9a726803c90d5c1d2d5ec9687"
+        },
+        "title": "={{ $('Merge').first().json.title }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "article link|url",
+              "urlValue": "={{ $('Merge').first().json.link }}"
+            },
+            {
+              "key": "status|select",
+              "selectValue": "to analyze"
+            },
+            {
+              "key": "round|rich_text",
+              "textContent": "={{ JSON.parse($('HTTP Request').first().json.choices[0].message.content).round }}"
+            },
+            {
+              "key": "capital raised|rich_text",
+              "textContent": "={{ JSON.parse($('HTTP Request').first().json.choices[0].message.content).capital_raised }}"
+            },
+            {
+              "key": "market_note|rich_text",
+              "textContent": "={{ JSON.parse($('HTTP Request').first().json.choices[0].message.content).market_summary }}"
+            },
+            {
+              "key": "traction_note|rich_text",
+              "textContent": "={{ JSON.parse($('HTTP Request').first().json.choices[0].message.content).traction_signals }}"
+            },
+            {
+              "key": "investors|rich_text",
+              "textContent": "={{ JSON.parse($('HTTP Request').first().json.choices[0].message.content).investors }}"
+            },
+            {
+              "key": "country|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ JSON.parse($('HTTP Request').first().json.choices[0].message.content).country }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "sector|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ JSON.parse($('HTTP Request').first().json.choices[0].message.content).sector }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            },
+            {
+              "key": "startup_name|title",
+              "title": "={{ JSON.parse($('HTTP Request').first().json.choices[0].message.content).startup_name }}"
+            },
+            {
+              "key": "note_team|rich_text",
+              "richText": true,
+              "text": {
+                "text": [
+                  {
+                    "text": "={{ JSON.parse($('HTTP Request').first().json.choices[0].message.content).team_notes }}",
+                    "annotationUi": {}
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        1328,
+        -96
+      ],
+      "id": "71073ba2-276b-4d38-a0e0-02e2c84e3280",
+      "name": "Create a database page",
+      "credentials": {
+        "notionApi": {
+          "id": "QalRXfnBuCyo860B",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_GROQ_API_KEY"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  \"model\": \"llama-3.3-70b-versatile\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are a structured data extractor. Extract information from startup funding articles and return ONLY a valid JSON object, no commentary, no markdown, no backticks.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Extract the following fields from this article and return ONLY a JSON object:\\n- round (e.g. \\\"Series A\\\")\\n- capital_raised (e.g. \\\"€15M\\\")\\n- investors (comma-separated list)\\n- sector (e.g. \\\"Semiconductors\\\")\\n- country (best guess from context, or \\\"unknown\\\")\\n- market_summary (1 sentence max)\\n- traction_signals (1 sentence max)\\n- startup_name (just the company name, not the article title)\\n- team_notes (1 sentence max about founders or team, or \\\"unknown\\\" if not mentioned)\\n\\nArticle:\\n\" + $('Merge').first().json.text\n    }\n  ]\n}) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        832,
+        -96
+      ],
+      "id": "9ce759fc-173c-4c2f-a793-8e889b5ebd34",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "custom",
+              "cronExpression": "0 */4 * * *"
+            }
+          ]
+        },
+        "feedUrl": "https://siliconcanals.com/feed"
+      },
+      "type": "n8n-nodes-base.rssFeedReadTrigger",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        160
+      ],
+      "id": "e4355e7f-eba4-4f1f-bde3-f4b7ba39a920",
+      "name": "RSS Feed Trigger1"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "custom",
+              "cronExpression": "0 */4 * * *"
+            }
+          ]
+        },
+        "feedUrl": "https://techfundingnews.com/feed"
+      },
+      "type": "n8n-nodes-base.rssFeedReadTrigger",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        -144
+      ],
+      "id": "1c165465-3b27-4314-ae94-6c15d512cfd5",
+      "name": "RSS Feed Trigger2"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        32,
+        -16
+      ],
+      "id": "0d779685-43fd-411c-8e41-1f6e190a3152",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nreturn [{\n  json: {\n    title: item.title,\n    link: item.link,\n    pubDate: item.pubDate,\n    date: item.isoDate,\n    text: item['content:encodedSnippet'] || item.contentSnippet,\n    source: \"techfundingnews\"\n  }\n}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -208,
+        -144
+      ],
+      "id": "d6b1eb72-e422-4a0a-b73b-86b4f39563b4",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nreturn [{\n  json: {\n    title: item.title,\n    link: item.link,\n    pubDate: item.pubDate,\n    date: item.isoDate,\n    text: item['content:encodedSnippet'] || item.contentSnippet,\n    source: \"tech-eu\"\n  }\n}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -208,
+        0
+      ],
+      "id": "dd3ed167-7a1e-404c-be85-e05777e7421d",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nreturn [{\n  json: {\n    title: item.title,\n    link: item.link,\n    pubDate: item.pubDate,\n    date: item.isoDate,\n    text: item['content:encodedSnippet'] || item.contentSnippet,\n    source: \"silicon-canals\"\n  }\n}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -208,
+        160
+      ],
+      "id": "bf335de1-5bb4-4cb8-9a21-1ed394b7afa5",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  \"model\": \"llama-3.3-70b-versatile\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are a VC analyst writing newsletter articles about European tech startups in industrial automation, manufacturing SaaS, robotics and IoT. Write in a clear, analytical and engaging style.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Write a VC analysis article about this startup: \" + JSON.parse($('HTTP Request').first().json.choices[0].message.content).startup_name + \". Investors: \" + JSON.parse($('HTTP Request').first().json.choices[0].message.content).investors + \". Round: \" + JSON.parse($('HTTP Request').first().json.choices[0].message.content).round + \". Capital raised: \" + JSON.parse($('HTTP Request').first().json.choices[0].message.content).capital_raised + \". Team notes: \" + JSON.parse($('HTTP Request').first().json.choices[0].message.content).team_notes + \". Market notes: \" + JSON.parse($('HTTP Request').first().json.choices[0].message.content).market_summary + \". Traction notes: \" + JSON.parse($('HTTP Request').first().json.choices[0].message.content).traction_signals + \". Article link: \" + $('Merge').first().json.link + \". Full article: \" + $('Merge').first().json.text + \". Structure the article with these sections: 1) Snapshot 2) Problem 3) Team 4) Market 5) Product & Differentiation 6) Traction 7) Macro & Geopolitical Context 8) VC Verdict.\"\n    }\n  ]\n}) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1488,
+        -96
+      ],
+      "id": "b10afd86-3478-403e-b89d-90877d536da2",
+      "name": "HTTP Request1",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "x2NPe65aA15stGgP",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "block",
+        "blockId": {
+          "__rl": true,
+          "value": "={{ $json.pageId }}",
+          "mode": "id"
+        },
+        "blockUi": {
+          "blockValues": [
+            {
+              "textContent": "={{ $json.chunk }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        1792,
+        -96
+      ],
+      "id": "6bd3223e-a624-4b95-acaa-be99ddd9cff4",
+      "name": "Append a block",
+      "credentials": {
+        "notionApi": {
+          "id": "QalRXfnBuCyo860B",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = $('HTTP Request1').first().json.choices[0].message.content;\nconst pageId = $('Create a database page').first().json.id;\n\n// Splitta per doppio newline mantenendo i sottotitoli\nconst sections = text.split(/\\n\\n+/).filter(s => s.trim().length > 0);\n\nreturn sections.map(section => ({\n  json: {\n    chunk: section.trim(),\n    pageId: pageId\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1632,
+        -96
+      ],
+      "id": "7772ac53-1dfc-4333-ab42-a5d4c90b27df",
+      "name": "Code in JavaScript3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "RSS Feed Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Create a database page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Feed Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Feed Trigger2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Create a database page": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript3": {
+      "main": [
+        [
+          {
+            "node": "Append a block",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "63feee02-104a-4246-94e2-f6c6b28fe020",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f4f15dfbed301e6cd90ec0dc806f06e4ca5dc728479a608e3e5eb36464556ca5"
+  },
+  "id": "1NrI1hEQaK0Xm8UQ",
+  "tags": []
+}
